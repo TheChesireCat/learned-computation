@@ -21,11 +21,32 @@ computations organize collectively, to how that organization can improve efficie
 
 <p><b>Format:</b> one theme a week, two anchor papers read closely and the rest of the week's papers read for their
 main claims, one derivation or exercise, and four labs on small models with known ground truth. Each lab ends
-by repeating the experiment on the open <a href="https://github.com/allenai/olmicro">OLMicro</a> checkpoints.<br>
+by repeating the experiment on open models with published training checkpoints (see <a href="#models">Models</a>).<br>
 <b>Prerequisites:</b> linear algebra, probability, PyTorch, the transformer forward pass. Week 0 covers the
 interpretability toolkit.<br>
 <b>Notes:</b> every notes page is written by hand, from a skeleton I write first. Nothing in the notes is
 generated.</p>
+
+<h2>Two streams</h2>
+<p>Every week serves both. <b>The science:</b> understand the theory of how networks learn, represent and compose
+computation. <b>The practice:</b> use it to build better models and make better decisions about how to train them
+(budgets, data, architecture, regularization, checkpoints, compression). Each week names the decision it informs.</p>
+
+<h2 id="models">Models</h2>
+<p>Toy models with known ground truth carry the mechanisms. These open models carry the scale, the training history
+and the variety.</p>
+<table>
+<thead><tr><th>Family</th><th>Why</th><th>Checkpoints</th></tr></thead>
+<tbody>
+<tr><td><a href="https://huggingface.co/collections/allenai/olmicro-6afa148b120d5e7cae0286e1">OLMicro</a> 275M to 2.7B</td><td>Five sizes, one recipe, hybrid DeltaNet and attention, optimizer state to fork training</td><td>1,707</td></tr>
+<tr><td><a href="https://huggingface.co/allenai/OLMo-1B-hf">OLMo 1</a>, <a href="https://huggingface.co/allenai/OLMo-2-1124-7B">OLMo 2</a></td><td>Larger fully open transformers with their training history</td><td>hundreds per model</td></tr>
+<tr><td><a href="https://huggingface.co/EleutherAI/pythia-160m">Pythia</a></td><td>The standard developmental baseline: eight sizes, one data order</td><td>154 per size</td></tr>
+<tr><td><a href="https://huggingface.co/stanford-crfm/alias-gpt2-small-x21">GPT-2 Mistral runs</a></td><td>GPT-2 small and medium retrained with five seeds each, for cross-seed comparisons</td><td>about 600 per run</td></tr>
+<tr><td><a href="https://huggingface.co/karpathy/nanochat-d32">nanochat</a>, <a href="https://huggingface.co/karpathy/gpt2_1558M_final2_hf">llm.c GPT-2</a></td><td>Small and readable; retrain to get any checkpoint series</td><td>final only</td></tr>
+<tr><td>Gemma <a href="https://huggingface.co/google/gemma-2b">1</a>, <a href="https://huggingface.co/google/gemma-2-2b">2</a>, <a href="https://huggingface.co/google/gemma-3-270m">3</a>, <a href="https://huggingface.co/google/gemma-3n-E2B">3n</a>, 4</td><td>One lineage across five generations; <a href="https://huggingface.co/google/gemma-scope-2">Gemma Scope</a> SAEs</td><td>final only</td></tr>
+<tr><td><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini</a>, <a href="https://huggingface.co/thinkingmachines/Inkling-2-Small">Small</a></td><td>Current open models as the modern endpoint</td><td>final only</td></tr>
+</tbody>
+</table>
 
 <h2>Syllabus</h2>
 <p class="small">Provisional. <b>Read</b> = anchors. <b>Also</b> = the rest of the week's core reading. Notes pages are linked once they exist.</p>
@@ -44,7 +65,7 @@ Logit lens, steering, geometry, activation patching, probes, attribution, circui
 <a href="https://arxiv.org/abs/1909.03368">Hewitt &amp; Liang</a>,
 <a href="https://arxiv.org/abs/2211.00593">IOI</a>,
 <a href="https://arxiv.org/abs/2301.05217">Nanda 2023</a></span></td>
-<td>Seven days. Capstone: logit lens, a steering vector, activation patching and a probe on one model.</td></tr>
+<td>Seven days. Capstone: logit lens, a steering vector, activation patching and a probe on one model.<br><span class="small"><i>In practice:</i> The probing, steering and patching tools you will use to debug any model you train.</span></td></tr>
 
 <tr class="part"><td colspan="3">Part I. Foundations of learned computation</td></tr>
 <tr><td class="wk">1</td><td><b>Scaling, inductive bias and resource efficiency</b><br>
@@ -52,8 +73,9 @@ What determines how efficiently a network learns?<br>
 <span class="small">Read: <a href="https://arxiv.org/abs/2203.15556">Hoffmann 2022</a>,
 <a href="https://www.nature.com/articles/s41467-021-23103-1">Canatar 2021</a>.
 Also: <a href="https://arxiv.org/abs/2001.08361">Kaplan 2020</a>,
+<a href="https://arxiv.org/abs/2611.35517">Universal scaling law 2026</a>,
 <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Sutton 2019</a></span></td>
-<td>Two targets, same inputs, same kernel: why do their sample complexities differ?</td></tr>
+<td>Two targets, same inputs, same kernel: why do their sample complexities differ?<br><span class="small"><i>In practice:</i> How to split a fixed budget between parameters and tokens, and when overtraining a small model pays (OLMicro uses 2,000 tokens per parameter).</span></td></tr>
 
 <tr><td class="wk">2</td><td><b>Feature learning and developmental dynamics</b><br>
 Does learning complex functions depend on learning simpler features first?<br>
@@ -61,7 +83,7 @@ Does learning complex functions depend on learning simpler features first?<br>
 <a href="https://arxiv.org/abs/2108.10573">Abbe 2021</a>.
 Also: <a href="https://arxiv.org/abs/1810.10531">Saxe 2019</a>,
 <a href="https://proceedings.mlr.press/v195/abbe23a.html">Abbe 2023</a></span></td>
-<td>Derive the dynamics of a two-layer scalar linear network.</td></tr>
+<td>Derive the dynamics of a two-layer scalar linear network.<br><span class="small"><i>In practice:</i> Curriculum and data order: which skills to teach first so later ones come cheaper.</span></td></tr>
 
 <tr><td class="wk">3</td><td><b>Representation geometry, topology and their limits</b><br>
 What does a geometric description keep and lose about a computation?<br>
@@ -69,7 +91,7 @@ What does a geometric description keep and lose about a computation?<br>
 <a href="https://arxiv.org/abs/0711.0189">von Luxburg 2007</a>.
 Also: <a href="https://arxiv.org/abs/1909.00512">Ethayarajh 2019</a>,
 <a href="https://ems.press/books/standalone/229/4399">Edelsbrunner &amp; Morozov 2014</a></span></td>
-<td>Rotate an embedding matrix: which statistics survive, and does computation survive?</td></tr>
+<td>Rotate an embedding matrix: which statistics survive, and does computation survive?<br><span class="small"><i>In practice:</i> Cheap representation-health checks during training (anisotropy, rank collapse, effective dimension), and knowing what they cannot tell you.</span></td></tr>
 
 <tr><td class="wk">4</td><td><b>Grokking and the discovery of algorithms</b><br>
 What changes when a network moves from memorizing to generalizing?<br>
@@ -77,7 +99,7 @@ What changes when a network moves from memorizing to generalizing?<br>
 <a href="https://arxiv.org/abs/2301.05217">Nanda 2023</a>.
 Also: <a href="https://arxiv.org/abs/2205.10343">Liu 2022</a>,
 <a href="https://arxiv.org/abs/2301.02679">Gromov 2023</a></span></td>
-<td><b>Lab 1:</b> reverse-engineer grokking on modular addition (Fourier analysis, weight decay, one causal intervention).</td></tr>
+<td><b>Lab 1:</b> reverse-engineer grokking on modular addition (Fourier analysis, weight decay, one causal intervention).<br><span class="small"><i>In practice:</i> Weight decay, data fraction and training length for generalization, and spotting generalization before the loss shows it.</span></td></tr>
 
 <tr class="part"><td colspan="3">Part II. Mathematical structure and causal mechanisms</td></tr>
 <tr><td class="wk">5</td><td><b>Irreducible representations and algebraic interpretability</b><br>
@@ -86,7 +108,7 @@ When several valid algorithms exist, which one does gradient descent find?<br>
 <a href="https://proceedings.mlr.press/v235/stander24a.html">Stander 2024</a>.
 Also: <a href="https://proceedings.mlr.press/v306/marchetti26a.html">Marchetti 2026</a>,
 <a href="https://proceedings.mlr.press/v306/wei26s.html">Wei 2026</a></span></td>
-<td>Irreps of a cyclic group; the multiplication table of a small non-abelian group.</td></tr>
+<td>Irreps of a cyclic group; the multiplication table of a small non-abelian group.<br><span class="small"><i>In practice:</i> Choosing encodings and tokenizations for structured inputs such as numbers.</span></td></tr>
 
 <tr><td class="wk">6</td><td><b>Compositional learning and reusable computation</b><br>
 How do learned functions become parts of larger computations?<br>
@@ -94,7 +116,7 @@ How do learned functions become parts of larger computations?<br>
 <a href="https://www.nature.com/articles/s41586-023-06668-3">Lake &amp; Baroni 2023</a>.
 Also: <a href="https://arxiv.org/abs/1912.09713">Keysers 2020</a>,
 <a href="https://arxiv.org/abs/2507.07207">compositional scaling 2025</a></span></td>
-<td>Three operators, one split that separates memorization from composition.</td></tr>
+<td>Three operators, one split that separates memorization from composition.<br><span class="small"><i>In practice:</i> Building training mixes and held-out splits that reward reusable skills and expose memorization.</span></td></tr>
 
 <tr><td class="wk">7</td><td><b>Causal interpretation and identifiability</b><br>
 What counts as a faithful mechanistic explanation?<br>
@@ -103,14 +125,14 @@ What counts as a faithful mechanistic explanation?<br>
 Also: <a href="https://arxiv.org/abs/2304.14997">ACDC</a>,
 <a href="https://proceedings.mlr.press/v267/smith25a.html">Smith 2025</a>,
 <a href="https://arxiv.org/abs/1806.11146">Elsayed 2019</a></span></td>
-<td>From Lab 1: evidence that Fourier information is present, against evidence that it is used.</td></tr>
+<td>From Lab 1: evidence that Fourier information is present, against evidence that it is used.<br><span class="small"><i>In practice:</i> When an interpretability finding is strong enough to base an edit, steering or deployment decision on.</span></td></tr>
 
 <tr><td class="wk">8</td><td><b>Singular learning theory and effective complexity</b><br>
 Why can equal parameter counts hide different effective complexity?<br>
 <span class="small">Read: <a href="https://www.jmlr.org/papers/v14/watanabe13a.html">Watanabe 2013</a>,
 <a href="https://proceedings.mlr.press/v258/lau25a.html">Lau 2025</a>.
 Also: Watanabe 2009 (selected sections), <a href="https://timaeus.co/learn">Timaeus notes</a></span></td>
-<td><b>Lab 2:</b> local learning coefficient across Lab 1 checkpoints, against Hessian and Fourier measures.</td></tr>
+<td><b>Lab 2:</b> local learning coefficient across Lab 1 checkpoints, against Hessian and Fourier measures.<br><span class="small"><i>In practice:</i> Complexity measures as checkpoint-selection and model-comparison tools beyond loss.</span></td></tr>
 
 <tr class="part"><td colspan="3">Part III. Developmental interpretability and complex systems</td></tr>
 <tr><td class="wk">9</td><td><b>Developmental transitions and algorithm selection</b><br>
@@ -120,7 +142,7 @@ Can we predict or steer which computations form during training?<br>
 Also: <a href="https://timaeus.co/research/2024-10-04-differentiation-and-specialization">differentiation</a>,
 <a href="https://timaeus.co/research/2025-10-05-influence-dynamics/">influence dynamics</a>,
 <a href="https://arxiv.org/abs/2611.00640">landscape and causal computations 2026</a></span></td>
-<td>Competing explanations for the transitions found in Lab 2.</td></tr>
+<td>Competing explanations for the transitions found in Lab 2.<br><span class="small"><i>In practice:</i> Mid-training data interventions to shape what a model learns, and data attribution for debugging.</span></td></tr>
 
 <tr><td class="wk">10</td><td><b>Computational mechanics and predictive states</b><br>
 Can we derive the representation a network should learn before training it?<br>
@@ -128,7 +150,7 @@ Can we derive the representation a network should learn before training it?<br>
 <a href="https://arxiv.org/abs/2405.15943">Shai 2024</a>.
 Also: <a href="https://proceedings.mlr.press/v267/piotrowski25a.html">Piotrowski 2025</a>,
 <a href="https://arxiv.org/abs/2609.17376">belief states in LLMs 2026</a></span></td>
-<td>Exact Bayesian belief updates for a small HMM; plot the belief simplex.</td></tr>
+<td>Exact Bayesian belief updates for a small HMM; plot the belief simplex.<br><span class="small"><i>In practice:</i> Working out what state a task needs before choosing the architecture or the size of a recurrent state.</span></td></tr>
 
 <tr><td class="wk">11</td><td><b>Higher-order networks, coarse-graining and factored representations</b><br>
 How does the structure of an environment shape the learned representation?<br>
@@ -137,7 +159,7 @@ How does the structure of an environment shape the learned representation?<br>
 Also: <a href="https://arxiv.org/abs/0706.0812">Gfeller &amp; De Los Rios 2007</a>,
 <a href="https://doi.org/10.1073/pnas.2408134121">graph factorization 2024</a>,
 <a href="https://doi.org/10.2307/985254">Simon 1962</a></span></td>
-<td>Two processes, same first-order statistics, different memory: what must a predictor remember?</td></tr>
+<td>Two processes, same first-order statistics, different memory: what must a predictor remember?<br><span class="small"><i>In practice:</i> Exploiting factored or low-memory structure in data to compress state and build smaller models.</span></td></tr>
 
 <tr><td class="wk">12</td><td><b>Collective computation, redundancy and modularity</b><br>
 Why does structural connectivity fail to explain collective computation?<br>
@@ -145,7 +167,7 @@ Why does structural connectivity fail to explain collective computation?<br>
 <a href="https://arxiv.org/abs/2307.15771">Hydra effect 2023</a>.
 Also: <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1013649">topology of synergy 2025</a>,
 <a href="https://www.nature.com/articles/s42256-026-01306-9">emergent modularity 2026</a></span></td>
-<td><b>Lab 3:</b> a transformer trained on an HMM; recover belief states and test whether they are used.</td></tr>
+<td><b>Lab 3:</b> a transformer trained on an HMM; recover belief states and test whether they are used.<br><span class="small"><i>In practice:</i> What can be pruned or ablated safely, and when other components will quietly compensate.</span></td></tr>
 
 <tr class="part"><td colspan="3">Part IV. Architecture, organization and efficient intelligence</td></tr>
 <tr><td class="wk">13</td><td><b>Representational self-organization</b><br>
@@ -155,7 +177,7 @@ Does local alignment make computation more reusable, or just smoother?<br>
 Also: <a href="https://the-puzzler.github.io/blog/beautiful-on-the-inside/">ANNA</a>,
 <a href="https://arxiv.org/abs/2505.11581">FER 2025</a>,
 <a href="https://arxiv.org/abs/2611.11862">UFOs 2026</a></span></td>
-<td>Write ANNA's fixed-graph objective in terms of the Laplacian spectrum.</td></tr>
+<td>Write ANNA's fixed-graph objective in terms of the Laplacian spectrum.<br><span class="small"><i>In practice:</i> Which representation regularizers are worth adding to a training run, and when they are not.</span></td></tr>
 
 <tr><td class="wk">14</td><td><b>Formal expressivity, looped transformers and recurrence</b><br>
 Why might depth be worth more than parameters?<br>
@@ -166,7 +188,7 @@ Also: <a href="https://arxiv.org/abs/1807.03819">Universal Transformers</a>,
 <a href="https://arxiv.org/abs/2411.12537">Grazzi 2025</a>,
 <a href="https://arxiv.org/abs/2604.11791">looped stages 2026</a>,
 <a href="https://arxiv.org/abs/2609.33144">beyond the horizon 2026</a></span></td>
-<td>Sequential against balanced-tree composition of group elements: compare depth.</td></tr>
+<td>Sequential against balanced-tree composition of group elements: compare depth.<br><span class="small"><i>In practice:</i> Depth, width, looping, chain of thought or recurrent layers for a fixed budget; hybrid layers for state tracking.</span></td></tr>
 
 <tr><td class="wk">15</td><td><b>Learned hierarchy and dynamic routing</b><br>
 Can an architecture learn the organization of its own computation?<br>
@@ -174,7 +196,7 @@ Can an architecture learn the organization of its own computation?<br>
 <a href="https://proceedings.mlr.press/v267/heddes25a.html">DeepCrossAttention</a>.
 Also: <a href="https://arxiv.org/abs/2603.15031">Kimi 2026</a>,
 <a href="https://arxiv.org/abs/2507.10524">Mixture-of-Recursions</a></span></td>
-<td>Draw the dependency graphs of a transformer, an H-Net and a depth-attention model.</td></tr>
+<td>Draw the dependency graphs of a transformer, an H-Net and a depth-attention model.<br><span class="small"><i>In practice:</i> Tokenizer-free models, adaptive compute and routing decisions.</span></td></tr>
 
 <tr><td class="wk">16</td><td><b>Computational reuse and efficient intelligence</b><br>
 How much capability can better organization buy at fixed resources?<br>
@@ -183,7 +205,7 @@ How much capability can better organization buy at fixed resources?<br>
 Also: <a href="https://arxiv.org/abs/2305.07759">TinyStories</a>,
 <a href="https://arxiv.org/abs/2510.04871">Jolicoeur-Martineau 2025</a>,
 <a href="https://arxiv.org/abs/2502.05171">Huginn</a></span></td>
-<td><b>Lab 4:</b> a weight-tied recurrent-depth transformer against untied baselines on state tracking.</td></tr>
+<td><b>Lab 4:</b> a weight-tied recurrent-depth transformer against untied baselines on state tracking.<br><span class="small"><i>In practice:</i> Test-time compute against parameters, sparsity for cheaper inference, and designing small models.</span></td></tr>
 
 </tbody>
 </table>
