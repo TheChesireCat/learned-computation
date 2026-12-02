@@ -15,7 +15,7 @@ A question box looks like this.
 :::
 
 <figure>
-<svg viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="14">
+<svg viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg" font-size="14">
 <rect x="10" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="60" y="50" text-anchor="middle">A</text>
 <rect x="150" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="200" y="50" text-anchor="middle">B</text>
 <rect x="290" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="340" y="50" text-anchor="middle">C</text>

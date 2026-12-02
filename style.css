@@ -1,4 +1,9 @@
 /* One stylesheet for every page. White page, black text, nothing else. */
+/* Font: Libertinus Serif. To switch, change these four lines and the font-family below. */
+@font-face { font-family: 'Libertinus Serif'; src: url('https://cdn.jsdelivr.net/npm/latex.css@1.11.0/fonts/Libertinus-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Libertinus Serif'; src: url('https://cdn.jsdelivr.net/npm/latex.css@1.11.0/fonts/Libertinus-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Libertinus Serif'; src: url('https://cdn.jsdelivr.net/npm/latex.css@1.11.0/fonts/Libertinus-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Libertinus Serif'; src: url('https://cdn.jsdelivr.net/npm/latex.css@1.11.0/fonts/Libertinus-bold-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; font-display: swap; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 2.5rem auto;
@@ -6,7 +11,7 @@ body {
   max-width: 50rem;
   background: #fff;
   color: #000;
-  font: 17px/1.55 Georgia, "Times New Roman", serif;
+  font: 18px/1.55 "Libertinus Serif", Georgia, serif;
 }
 h1 { font-size: 1.55rem; line-height: 1.25; margin: 0 0 .25rem; }
 h2 { font-size: 1.2rem; margin: 2.2rem 0 .5rem; border-bottom: 1px solid #000; }
@@ -37,7 +42,7 @@ tr.part td { background: #f2f2f2; font-weight: bold; }
 
 /* Phones: table rows become stacked blocks so nothing scrolls sideways. */
 @media (max-width: 640px) {
-  body { margin: 1.2rem auto; font-size: 16px; }
+  body { margin: 1.2rem auto; font-size: 17px; }
   table.syl, table.syl tbody, table.syl tr, table.syl td { display: block; width: auto; }
   table.syl thead { display: none; }
   table.syl tr { border: 1px solid #999; margin-bottom: .6rem; }
