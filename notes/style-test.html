@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style test</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:,">
+<script defer=""
+src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+</script>
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+</head>
+<body>
+<p class="small"><a href="../index.html">Syllabus</a></p>
+<h1>Style test</h1>
+<p class="sub small"><span class="status">not a note</span></p>
+<p>This page only tests the layout: text, a list, inline math <span
+class="math inline">\sum_{t} \alpha_t</span>, display math, a question
+box, a responsive SVG, a table and code. It is not part of the notes and
+is never linked from the syllabus.</p>
+<p><span class="math display">
+S_t = \alpha_t\, S_{t-1}\,(I - \beta_t k_t k_t^\top) + \beta_t\, v_t
+k_t^\top
+</span></p>
+<div class="question">
+<p>A question box looks like this.</p>
+</div>
+<figure>
+<svg viewBox="0 0 400 90" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, serif" font-size="14">
+<rect x="10" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="60" y="50" text-anchor="middle">A</text>
+<rect x="150" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="200" y="50" text-anchor="middle">B</text>
+<rect x="290" y="25" width="100" height="40" fill="none" stroke="#000"/><text x="340" y="50" text-anchor="middle">C</text>
+<line x1="110" y1="45" x2="150" y2="45" stroke="#000"/><line x1="250" y1="45" x2="290" y2="45" stroke="#000"/>
+</svg>
+<figcaption>
+An inline SVG scales to the page width.
+</figcaption>
+</figure>
+<table>
+<thead>
+<tr>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">&quot;code block&quot;</span>)</span></code></pre></div>
+</body>
+</html>
