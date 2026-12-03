@@ -21,7 +21,8 @@ computations organize collectively, to how that organization can improve efficie
 
 <p><b>Format:</b> one theme a week, two anchor papers read closely and the rest of the week's papers read for their
 main claims, one derivation or exercise, and four labs on small models with known ground truth. Each lab ends
-by repeating the experiment on open models with published training checkpoints (see <a href="#models">Models</a>).<br>
+by repeating the experiment on one open model with published training checkpoints, picked from the roster
+(see <a href="#models">Models</a>).<br>
 <b>Prerequisites:</b> linear algebra, probability, PyTorch, the transformer forward pass. Week 0 covers the
 interpretability toolkit.<br>
 <b>Notes:</b> every notes page is written by hand, from a skeleton I write first. Nothing in the notes is
@@ -34,7 +35,7 @@ computation. <b>The practice:</b> use it to build better models and make better 
 
 <h2 id="models">Models</h2>
 <p>Toy models with known ground truth carry the mechanisms. These open models carry the scale, the training history
-and the variety.</p>
+and the variety. It is a menu: each lab picks one.</p>
 <table>
 <thead><tr><th>Family</th><th>Why</th><th>Checkpoints</th></tr></thead>
 <tbody>
@@ -170,14 +171,21 @@ Also: <a href="https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjourn
 <td><b>Lab 3:</b> a transformer trained on an HMM; recover belief states and test whether they are used.<br><span class="small"><i>In practice:</i> What can be pruned or ablated safely, and when other components will quietly compensate.</span></td></tr>
 
 <tr class="part"><td colspan="3">Part IV. Architecture, organization and efficient intelligence</td></tr>
-<tr><td class="wk">13</td><td><b>Representational self-organization</b><br>
-Does local alignment make computation more reusable, or just smoother?<br>
-<span class="small">Read: <a href="https://jmlr.csail.mit.edu/papers/v7/belkin06a.html">Belkin 2006</a>,
-<a href="https://arxiv.org/abs/2105.07269">Koohpayegani 2021</a>.
-Also: <a href="https://the-puzzler.github.io/blog/beautiful-on-the-inside/">ANNA</a>,
+<tr><td class="wk">13</td><td><b>Universal representations and self-organization</b><br>
+Do models converge on the same geometry by themselves, can local regularization push them there, and does
+shared geometry mean shared mechanism?<br>
+<span class="small">Read: <a href="https://arxiv.org/abs/2405.07987">Huh 2024</a>,
+<a href="https://jmlr.csail.mit.edu/papers/v7/belkin06a.html">Belkin 2006</a>.
+Also: <a href="https://arxiv.org/abs/2106.07682">Bansal 2021</a>,
 <a href="https://arxiv.org/abs/2505.11581">FER 2025</a>,
-<a href="https://arxiv.org/abs/2611.11862">UFOs 2026</a></span></td>
-<td>Write ANNA's fixed-graph objective in terms of the Laplacian spectrum.<br><span class="small"><i>In practice:</i> Which representation regularizers are worth adding to a training run, and when they are not.</span></td></tr>
+<a href="https://arxiv.org/abs/2611.11862">UFOs 2026</a>,
+<a href="https://the-puzzler.github.io/blog/beautiful-on-the-inside/">ANNA</a>.
+Further: <a href="https://arxiv.org/abs/2105.07269">Koohpayegani 2021</a>,
+<a href="https://doi.org/10.1073/pnas.2015509117">Papyan 2020</a>,
+<a href="https://arxiv.org/abs/2401.12181">Gurnee 2024</a>,
+<a href="https://doi.org/10.1016/j.neuron.2024.04.018">Margalit 2024</a></span></td>
+<td>Write ANNA's fixed-graph objective in terms of the Laplacian spectrum. Measure alignment between two seeds
+of one model, then stitch them: does high alignment predict a working stitch?<br><span class="small"><i>In practice:</i> Which representation regularizers are worth adding to a training run; when a similarity score is enough to call two models alike, and when you need stitching or a causal check before reusing or merging their parts.</span></td></tr>
 
 <tr><td class="wk">14</td><td><b>Formal expressivity, looped transformers and recurrence</b><br>
 Why might depth be worth more than parameters?<br>
